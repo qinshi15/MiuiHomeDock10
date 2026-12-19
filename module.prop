@@ -1,0 +1,6 @@
+id=eta_dock10_338
+name=MiuiHome Dock10 338
+version=1.0
+versionCode=1
+author=Eta
+description=Unlock MiuiHome dock capacity (8 capacity control points) for arm64. Auto on launcher start; Action toggles pause.
