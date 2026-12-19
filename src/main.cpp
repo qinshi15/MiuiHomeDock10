@@ -84,7 +84,7 @@ static A locate(){FILE*f=fopen("/proc/self/maps","r");if(!f)return 0;char l[768]
 static void syncWord(A a){asm volatile("dc cvau, %0\n dsb ish\n ic ivau, %0\n dsb ish\n isb"::"r"(a):"memory");}
 static A g_base=0; static uint32_t g_addr[8]={0};
 static bool all_ok(A b,const uint32_t addr[8]){for(int k=0;k<8;k++){U w;if(!word_at(b,addr[k],w))return false;if(w!=OLD[k]&&w!=REP[k])return false;}return true;}
-static void* maintain(void*){for(long i=0;i<1200;i++){usleep(500000);
+static void* maintain(void*){for(;;){usleep(200000);
     A b=g_base;if(!b)continue;bool need=false;
     for(int k=0;k<8;k++){U w;if(word_at(b,g_addr[k],w)&&w==OLD[k]){need=true;break;}}
     if(!need)continue;
